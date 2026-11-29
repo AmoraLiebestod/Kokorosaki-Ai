@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sakura: #ffcccc;
+  --ink: #000000;
+  --paper: #ffffff;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(255, 204, 204, 0.5) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  font-feature-settings: "palt";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--sakura);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* 细黑线分隔 */
+.hairline {
+  border: 1px solid rgba(0, 0, 0, 0.85);
+}
+.hairline-t {
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+}
+.hairline-b {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+/* 轻蕾丝感：半圆花边（仅 sakura / 透明） */
+.lace {
+  height: 9px;
+  background-image: radial-gradient(
+    circle at 7px 0,
+    transparent 7px,
+    rgba(255, 204, 204, 0.95) 7.5px,
+    rgba(255, 204, 204, 0.95) 9px,
+    transparent 9.5px
+  );
+  background-size: 14px 9px;
+  background-repeat: repeat-x;
+}
+
+.grain {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Markdown 渲染样式（仅黑白 + sakura） */
+.prose-kokoro {
+  font-size: 0.95rem;
+  line-height: 2;
+  color: rgba(0, 0, 0, 0.78);
+  word-break: break-word;
+}
+.prose-kokoro > * + * {
+  margin-top: 0.9em;
+}
+.prose-kokoro h1,
+.prose-kokoro h2,
+.prose-kokoro h3 {
+  font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+  color: #000;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+.prose-kokoro h2 {
+  font-size: 1.15rem;
+  margin-top: 1.8em;
+  padding-left: 0.65em;
+  border-left: 3px solid var(--sakura);
+}
+.prose-kokoro h3 {
+  font-size: 1rem;
+}
+.prose-kokoro a {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 204, 204, 1);
+  text-decoration-thickness: 3px;
+}
+.prose-kokoro strong {
+  color: #000;
+}
+.prose-kokoro blockquote {
+  border-left: 2px solid rgba(0, 0, 0, 0.6);
+  padding-left: 1em;
+  color: rgba(0, 0, 0, 0.6);
+  font-style: italic;
+}
+.prose-kokoro ul,
+.prose-kokoro ol {
+  padding-left: 1.25em;
+}
+.prose-kokoro ul {
+  list-style: none;
+}
+.prose-kokoro ul > li::before {
+  content: "♡";
+  display: inline-block;
+  width: 1.2em;
+  margin-left: -1.2em;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 0.8em;
+}
+.prose-kokoro ol {
+  list-style: decimal;
+}
+.prose-kokoro code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+}
+.prose-kokoro pre {
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  padding: 1em;
+  overflow-x: auto;
+  font-size: 0.8rem;
+}
+.prose-kokoro pre code {
+  background: transparent;
+  padding: 0;
+}
+.prose-kokoro img {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  max-width: 100%;
+  height: auto;
+}
+.prose-kokoro hr {
+  border: 0;
+  border-top: 1px dashed rgba(0, 0, 0, 0.25);
+}
+.prose-kokoro table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.prose-kokoro th,
+.prose-kokoro td {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 0.5em 0.65em;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .reveal-1 {
+    animation-delay: 0.08s;
+  }
+  .reveal-2 {
+    animation-delay: 0.16s;
+  }
+  .reveal-3 {
+    animation-delay: 0.24s;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 表单基础 */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+textarea,
+select {
+  font-family: inherit;
+}
