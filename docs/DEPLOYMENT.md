@@ -137,3 +137,18 @@ npm run admin:create
 - **限流**：当前为数据库限流，若流量增大可换成 Upstash Redis（替换 `src/lib/rate-limit.ts` 实现即可）。
 - **图片体积**：如投稿量很大，可在 `src/lib/image.ts` 增加多尺寸缩略图，前台列表用缩略图、灯箱用原图。
 - **合规**：上线前补充隐私政策与投稿规范页面（可复用 Markdown 组件，放在 `/about` 或页脚）。
+
+---
+
+## 8. Netlify 部署（替代方案）
+
+若 Vercel 注册受限（如手机验证被临时封锁），可用 Netlify 托管，功能等价：
+
+1. 在 app.netlify.com 用 GitHub 登录注册。
+2. 仓库已内置 `netlify.toml` 与 `@netlify/plugin-nextjs`，导入仓库后无需额外构建配置。
+3. 环境变量与 Vercel 相同（见第 5 节），另需：
+   - `NEXTAUTH_URL` = `https://<你的站点>.netlify.app`（Netlify 不会自动推断，必须显式设置）
+   - `NEXT_PUBLIC_SITE_URL` = 同上
+4. Prisma 已配置 `binaryTargets = ["native", "rhel-openssl-3.0.x", "debian-openssl-3.0.x"]`，兼容 Netlify 的 AWS Lambda 运行时。
+5. 也可用 CLI 部署：`npm i -g netlify-cli` → `netlify login` → `netlify init` → `netlify deploy --build --prod`。
+6. 迁移与管理员创建同第 6 节（在本地用直连串执行 `npm run db:deploy` 与 `npm run admin:create`）。

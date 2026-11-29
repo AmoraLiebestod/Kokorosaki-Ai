@@ -1,0 +1,12 @@
+# Netlify 部署配置 · 心中绽放的爱
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Prisma 引擎下载需要网络；Netlify 构建环境默认可访问
+  PRISMA_CLI_QUERY_ENGINE_TYPE = "library"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
