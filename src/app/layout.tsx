@@ -49,6 +49,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="zh-CN">
+      <head>
+        {/* 移除托管平台注入的悬浮徽标脚本（免费版无官方关闭开关） */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){function c(){var s=document.querySelectorAll('script[data-nf-variant],script[src*=\"/.netlify/scripts/hud\"]');for(var i=0;i<s.length;i++){s[i].parentNode&&s[i].parentNode.removeChild(s[i]);}var f=document.querySelectorAll('iframe');for(var j=0;j<f.length;j++){var d=f[j].getAttribute('srcdoc')||'';if(d.indexOf('netlify')>-1||d.indexOf('Netlify')>-1){f[j].parentNode&&f[j].parentNode.removeChild(f[j]);}}}c();new MutationObserver(c).observe(document.documentElement,{childList:true,subtree:true});})();",
+          }}
+        />
+      </head>
       <body className="min-h-screen antialiased">
         <Providers>
           <div className="flex min-h-screen flex-col">
