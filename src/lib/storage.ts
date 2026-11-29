@@ -37,7 +37,8 @@ function s3(): S3Client {
 /**
  * 存储抽象：
  * - STORAGE_DRIVER=local：写入 public/uploads/（仅限本地开发，生产环境直接拒绝）；
- * - STORAGE_DRIVER=s3：写入 S3 兼容对象存储（R2 / Supabase Storage / AWS S3 / OSS）。
+ * - STORAGE_DRIVER=s3：写入 S3 兼容对象存储（R2 / AWS S3 / OSS）；
+ * - STORAGE_DRIVER=supabase：写入 Supabase Storage（REST API，公开桶）。
  */
 export async function putImage(
   key: string,
@@ -54,6 +55,29 @@ export async function putImage(
     await mkdir(path.dirname(dest), { recursive: true });
     await writeFile(dest, buffer);
     return { url: `/uploads/${key}`, key };
+  }
+
+  if (driver === "supabase") {
+    const base = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const bucketName = process.env.SUPABASE_BUCKET || "kokorosaki";
+    if (!base || !serviceKey) throw new Error("缺少 Supabase 存储配置（SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY）");
+
+    const res = await fetch(`${base}/storage/v1/object/${bucketName}/${key}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${serviceKey}`,
+        "Content-Type": mime,
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "x-upsert": "false",
+      },
+      body: new Uint8Array(buffer),
+    });
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      throw new Error(`Supabase 上传失败（${res.status}）：${detail.slice(0, 200)}`);
+    }
+    return { url: `${base}/storage/v1/object/public/${bucketName}/${key}`, key };
   }
 
   const bucket = process.env.S3_BUCKET;
