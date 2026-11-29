@@ -110,4 +110,9 @@ export const settingsSchema = z.object({
     .max(12)
     .optional(),
   footerNote: text(200).optional(),
+  heroImageUrl: z
+    .string()
+    .max(600)
+    .refine((u) => u === "" || u.startsWith("/uploads/") || /^https:\/\//i.test(u), "图片地址不合法")
+    .optional(),
 });

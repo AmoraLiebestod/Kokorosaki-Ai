@@ -29,6 +29,7 @@ export async function PUT(req: Request) {
   const next: SiteSettings = {
     socialLinks: parsed.data.socialLinks ?? current.socialLinks,
     footerNote: parsed.data.footerNote ?? current.footerNote,
+    heroImageUrl: parsed.data.heroImageUrl !== undefined ? parsed.data.heroImageUrl : current.heroImageUrl,
   };
 
   await prisma.siteSetting.upsert({

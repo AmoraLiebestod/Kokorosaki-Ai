@@ -23,7 +23,7 @@ export default async function AdminHomePage() {
     { label: "待回答棉花糖", value: pendingQuestions, href: "/admin/marshmallow?status=PENDING", hint: "等待回答" },
     { label: "官方图集", value: galleryCount, href: "/admin/gallery", hint: "张" },
     { label: "形象设定", value: personaCount, href: "/admin/persona", hint: "条" },
-    { label: "注册用户", value: userCount, href: "/admin/settings", hint: "人" },
+    { label: "注册用户", value: userCount, href: "/admin/users", hint: "人" },
   ];
 
   return (

@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/admin/gallery", label: "官方图集", en: "GALLERY" },
   { href: "/admin/fanart", label: "二创审核", en: "FAN ART" },
   { href: "/admin/marshmallow", label: "棉花糖", en: "MARSHMALLOW" },
+  { href: "/admin/users", label: "用户管理", en: "USERS" },
   { href: "/admin/settings", label: "站点设置", en: "SETTINGS" },
 ];
 

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { getProfile } from "@/lib/settings";
+import { getProfile, getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const profile = await getProfile();
+  const [profile, settings] = await Promise.all([getProfile(), getSiteSettings()]);
 
   return (
     <div>
@@ -52,13 +52,22 @@ export default async function HomePage() {
 
           <div className="reveal reveal-2">
             <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] border border-ink/80 bg-paper">
-              <div className="absolute inset-3 border border-sakura" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-display text-[11px] tracking-[0.34em] text-ink/35">HEART</span>
-                <span className="mt-3 text-6xl text-sakura">♡</span>
-                <span className="mt-4 font-display text-sm tracking-[0.3em] text-ink/60">心咲爱</span>
-                <span className="mt-2 text-[10px] tracking-[0.26em] text-ink/30">KOKOROSAKI AI</span>
-              </div>
+              {settings.heroImageUrl ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={settings.heroImageUrl}
+                  alt="心咲爱"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="font-display text-[11px] tracking-[0.34em] text-ink/35">HEART</span>
+                  <span className="mt-3 text-6xl text-sakura">♡</span>
+                  <span className="mt-4 font-display text-sm tracking-[0.3em] text-ink/60">心咲爱</span>
+                  <span className="mt-2 text-[10px] tracking-[0.26em] text-ink/30">KOKOROSAKI AI</span>
+                </div>
+              )}
+              <div className="pointer-events-none absolute inset-3 border border-sakura" />
               <span className="absolute -left-2 -top-2 h-3 w-3 border border-ink bg-paper" />
               <span className="absolute -bottom-2 -right-2 h-3 w-3 border border-ink bg-sakura" />
             </div>

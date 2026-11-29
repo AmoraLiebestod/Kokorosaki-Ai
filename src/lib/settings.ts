@@ -1,9 +1,9 @@
 import { prisma } from "@/lib/prisma";
 
 export type SocialLink = { label: string; url: string };
-export type SiteSettings = { socialLinks: SocialLink[]; footerNote: string };
+export type SiteSettings = { socialLinks: SocialLink[]; footerNote: string; heroImageUrl: string };
 
-export const DEFAULT_SETTINGS: SiteSettings = { socialLinks: [], footerNote: "" };
+export const DEFAULT_SETTINGS: SiteSettings = { socialLinks: [], footerNote: "", heroImageUrl: "" };
 
 export const SETTINGS_KEY = "site";
 
@@ -15,6 +15,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     return {
       socialLinks: Array.isArray(parsed.socialLinks) ? parsed.socialLinks : [],
       footerNote: typeof parsed.footerNote === "string" ? parsed.footerNote : "",
+      heroImageUrl: typeof parsed.heroImageUrl === "string" ? parsed.heroImageUrl : "",
     };
   } catch {
     return DEFAULT_SETTINGS;
